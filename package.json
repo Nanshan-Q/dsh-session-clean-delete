@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-clean-delete",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "DSH 左侧工作区历史会话彻底删除插件：支持单条右键/菜单删除与工作区批量清理，完整清除会话日志、子代理会话、投影缓存与工作区索引。",
   "keywords": [
     "dsh",
