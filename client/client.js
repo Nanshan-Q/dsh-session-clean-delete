@@ -64,15 +64,16 @@ window.__ModuleLoader__.load({
     function navigateAwayIfCurrent(ctx, deletedIds) {
       try {
         const deletedSet = new Set(deletedIds)
-        const snap = ctx.sessions?.list?.getSnapshot?.()
+        const snap = ctx.get?.('sessions')?.list?.getSnapshot?.()
         const byId = snap?.byId || {}
         const current = Object.values(byId).find((row) => (row?.retainedBy?.mainView ?? 0) > 0)
         if (!current || !deletedSet.has(current.id)) return
 
         // Prefer starting a clean session via registered workspace shortcut if available
-        if (typeof ctx.shortcuts?.run === 'function') {
+        const shortcuts = ctx.get?.('shortcuts')
+        if (typeof shortcuts?.run === 'function') {
           try {
-            ctx.shortcuts.run('session.new')
+            shortcuts.run('session.new')
             return
           } catch { /* fallback below */ }
         }
@@ -519,66 +520,37 @@ window.__ModuleLoader__.load({
     }
 
     exports.name = 'dsh-session-clean-delete'
+    exports.inject = ['slots']
+
+    function SessionMenuItem(props) {
+      const { sessionId, displayTitle, useMenuOpenState, openDelete } = props
+      const [, setMenuOpen] = useMenuOpenState ? useMenuOpenState() : [false, () => {}]
+      const onSelect = () => {
+        setMenuOpen(false)
+        openDelete({ sessionId, displayTitle: displayTitle || '' })
+      }
+      const MenuItemButton = primitives?.MenuItemButton
+      if (MenuItemButton) {
+        return h(MenuItemButton, { danger: true, separatorBefore: true, onSelect }, '彻底删除会话')
+      }
+      return h('button', { type: 'button', role: 'menuitem', onClick: onSelect, style: { color: '#ef4444' } }, '彻底删除会话')
+    }
 
     exports.apply = function apply(ctx) {
       const dialogStore = createDialogStore()
-
-      // 1. Add "彻底删除会话" to every left-sidebar session context menu (⋯ button & right-click)
-      if (ctx.contextMenus?.register) {
-        ctx.effect(
-          () => ctx.contextMenus.register({
-            id: 'session.clean-delete',
-            target: 'session',
-            order: 900,
-            resolve: (target) => [{
-              id: 'clean-delete',
-              label: '彻底删除会话',
-              danger: true,
-              separatorBefore: true,
-              run: () => {
-                dialogStore.set({
-                  kind: 'session',
-                  sessionId: target.sessionId,
-                  displayTitle: target.displayTitle || '',
-                })
-              },
-            }],
-          }),
-          'dsh-session-clean-delete:session-menu',
-        )
-
-        // 2. Add "清理历史会话…" to every left-sidebar workspace context menu
-        ctx.effect(
-          () => ctx.contextMenus.register({
-            id: 'workspace.clean-delete-history',
-            target: 'workspace',
-            order: 260,
-            resolve: (target) => [{
-              id: 'clean-delete-history',
-              label: '清理历史会话…',
-              danger: true,
-              run: () => {
-                dialogStore.set({
-                  kind: 'workspace',
-                  workspaceId: target.workspaceId,
-                  displayTitle: target.displayTitle || '',
-                })
-              },
-            }],
-          }),
-          'dsh-session-clean-delete:workspace-menu',
-        )
-      }
-
-      // 3. Mount confirmation & batch cleanup modal in shell.overlay
-      if (ctx.slots?.inject && ctx.slots?.register) {
-        ctx.slots.inject('shell.overlay', function* () {
-          yield ctx.slots.register(
-            { name: 'shell.overlay', id: 'dsh-session-clean-delete.dialog' },
-            () => h(DeleteDialogOverlay, { ctx, store: dialogStore }),
-          )
-        })
-      }
+      ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register(
+        {
+          name: 'sidebar.workspaces.session.menu.item',
+          id: 'dsh-session-clean-delete',
+          order: 900,
+          inject: () => ({ openDelete: (target) => dialogStore.set({ kind: 'session', ...target }) }),
+        },
+        SessionMenuItem,
+      ))
+      ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+        { name: 'shell.overlay', id: 'dsh-session-clean-delete.dialog' },
+        () => h(DeleteDialogOverlay, { ctx, store: dialogStore }),
+      ))
     }
 
     return module.exports
