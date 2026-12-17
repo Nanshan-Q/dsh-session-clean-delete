@@ -1,0 +1,64 @@
+{
+  "name": "dsh-session-clean-delete",
+  "version": "1.0.0",
+  "description": "DSH 左侧工作区历史会话彻底删除插件：支持单条右键/菜单删除与工作区批量清理，完整清除会话日志、子代理会话、投影缓存与工作区索引。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "workspace",
+    "delete",
+    "cleanup"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "syntax": "node --check lib/cleaner.js && node --check lib/index.js && node --check client/client.js",
+    "test": "node --test test/cleaner.test.mjs",
+    "check": "npm run syntax && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nanshan-Q/dsh-session-clean-delete.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nanshan-Q/dsh-session-clean-delete/issues"
+  },
+  "homepage": "https://github.com/Nanshan-Q/dsh-session-clean-delete#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.0"
+  },
+  "license": "MIT"
+}
