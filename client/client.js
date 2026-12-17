@@ -536,6 +536,34 @@ window.__ModuleLoader__.load({
       return h('button', { type: 'button', role: 'menuitem', onClick: onSelect, style: { color: '#ef4444' } }, '彻底删除会话')
     }
 
+    // Batch entry lives in the same session menu: DSH declares no slot for the
+    // workspace row menu, so resolve the session's workspace via useWorkspaces.
+    function BatchMenuItem(props) {
+      const { sessionId, useMenuOpenState, useWorkspaces, openBatch } = props
+      const [, setMenuOpen] = useMenuOpenState ? useMenuOpenState() : [false, () => {}]
+      let workspace = null
+      try {
+        const items = typeof useWorkspaces === 'function' ? useWorkspaces((s) => s?.items) : null
+        if (Array.isArray(items)) {
+          workspace = items.find((item) => Array.isArray(item?.sessionIds) && item.sessionIds.includes(sessionId)) || null
+        }
+      } catch {
+        workspace = null
+      }
+      if (!workspace) return null
+      const workspaceId = workspace.workspaceId || workspace.id
+      if (!workspaceId) return null
+      const onSelect = () => {
+        setMenuOpen(false)
+        openBatch({ workspaceId, displayTitle: workspace.title || '' })
+      }
+      const MenuItemButton = primitives?.MenuItemButton
+      if (MenuItemButton) {
+        return h(MenuItemButton, { danger: true, onSelect }, '批量清理本工作区…')
+      }
+      return h('button', { type: 'button', role: 'menuitem', onClick: onSelect, style: { color: '#ef4444' } }, '批量清理本工作区…')
+    }
+
     exports.apply = function apply(ctx) {
       const dialogStore = createDialogStore()
       ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register(
@@ -546,6 +574,15 @@ window.__ModuleLoader__.load({
           inject: () => ({ openDelete: (target) => dialogStore.set({ kind: 'session', ...target }) }),
         },
         SessionMenuItem,
+      ))
+      ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register(
+        {
+          name: 'sidebar.workspaces.session.menu.item',
+          id: 'dsh-session-clean-delete-batch',
+          order: 910,
+          inject: () => ({ openBatch: (target) => dialogStore.set({ kind: 'workspace', ...target }) }),
+        },
+        BatchMenuItem,
       ))
       ctx.slots.inject('shell.overlay', () => ctx.slots.register(
         { name: 'shell.overlay', id: 'dsh-session-clean-delete.dialog' },
