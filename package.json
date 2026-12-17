@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-clean-delete",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DSH 左侧工作区历史会话彻底删除插件：支持单条右键/菜单删除与工作区批量清理，完整清除会话日志、子代理会话、投影缓存与工作区索引。",
   "keywords": [
     "dsh",
@@ -48,9 +48,7 @@
     },
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-api-workspace-controller",
-        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-primitives",
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-ui-workspace"
       ],
