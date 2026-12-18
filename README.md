@@ -18,27 +18,31 @@ DSH 原生仅提供“归档（Archive）”功能，不会删除磁盘上的会
 
 ## 安装方式
 
-> 将下方 `Nanshan-Q` 替换为你的 GitHub 用户名。
-
-### 方式一：通过 GitHub Releases 安装（推荐，无需本地 Git）
+### 方式一：通过 npm 安装（推荐）
 
 **Desktop 桌面端：**
 ```bash
-dsh plugin --profile desktop add https://github.com/Nanshan-Q/dsh-session-clean-delete/releases/latest/download/dsh-session-clean-delete.tgz
+dsh plugin --profile desktop add @mingze26120/dsh-session-clean-delete
 ```
 
 **Web 端：**
 ```bash
-dsh plugin --profile web add https://github.com/Nanshan-Q/dsh-session-clean-delete/releases/latest/download/dsh-session-clean-delete.tgz
+dsh plugin --profile web add @mingze26120/dsh-session-clean-delete
 ```
 
-### 方式二：直接通过 GitHub 仓库安装
+### 方式二：通过 GitHub Releases 安装
+
+```bash
+dsh plugin --profile desktop add https://github.com/Nanshan-Q/dsh-session-clean-delete/releases/latest/download/dsh-session-clean-delete.tgz
+```
+
+### 方式三：直接通过 GitHub 仓库安装
 
 ```bash
 dsh plugin --profile desktop add github:Nanshan-Q/dsh-session-clean-delete
 ```
 
-### 方式三：本地源码链接安装（开发调试）
+### 方式四：本地源码链接安装（开发调试）
 
 ```bash
 dsh plugin --profile desktop add link:/path/to/dsh-session-clean-delete
@@ -49,24 +53,10 @@ dsh plugin --profile desktop add link:/path/to/dsh-session-clean-delete
 ### 卸载
 
 ```bash
-dsh plugin --profile desktop remove dsh-session-clean-delete
+dsh plugin --profile desktop remove @mingze26120/dsh-session-clean-delete
 ```
 
-## 发布到 GitHub（仓库作者指南）
-
-本项目已内置 GitHub Actions（`.github/workflows/ci.yml` 和 `.github/workflows/release.yml`）：
-
-1. 在 GitHub 上新建一个仓库，命名为 `dsh-session-clean-delete`。
-2. 将 `package.json`、`cordis.patch.yml`、`README.md` 中的 `Nanshan-Q` 替换为你的 GitHub 用户名。
-3. 推送代码并打上版本标签 `v1.0.0`：
-   ```bash
-   git remote add origin https://github.com/Nanshan-Q/dsh-session-clean-delete.git
-   git branch -M main
-   git push -u origin main
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-4. 推送标签后，GitHub Actions 会自动运行测试、打包 `dsh-session-clean-delete.tgz` 并创建 GitHub Release，之后任何人都可以直接用上面的 `releases/latest/download/dsh-session-clean-delete.tgz` 一键安装。
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ## 本地验证与测试
 
