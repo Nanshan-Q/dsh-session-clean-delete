@@ -519,7 +519,7 @@ window.__ModuleLoader__.load({
       return null
     }
 
-    exports.name = '@mingze26120/dsh-session-clean-delete'
+    exports.name = 'dsh-session-clean-delete'
     exports.inject = ['slots']
 
     function SessionMenuItem(props) {
