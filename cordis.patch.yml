@@ -4,5 +4,5 @@
 # 或直接从 GitHub 仓库安装：
 #   dsh plugin --profile desktop add github:Nanshan-Q/dsh-session-clean-delete
 - insert:
-    - id: @mingze26120/dsh-session-clean-delete
-      name: @mingze26120/dsh-session-clean-delete
+    - id: dsh-session-clean-delete
+      name: '@mingze26120/dsh-session-clean-delete'
