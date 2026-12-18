@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-session-clean-delete',
+  id: '@mingze26120/dsh-session-clean-delete',
   factory: (require) => {
     const module = { exports: {} }
     const exports = module.exports
@@ -519,7 +519,7 @@ window.__ModuleLoader__.load({
       return null
     }
 
-    exports.name = 'dsh-session-clean-delete'
+    exports.name = '@mingze26120/dsh-session-clean-delete'
     exports.inject = ['slots']
 
     function SessionMenuItem(props) {
