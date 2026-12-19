@@ -36,12 +36,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nanshan-Q/dsh-session-clean-delete.git"
+    "url": "git+https://github.com/mingze26120/dsh-session-clean-delete.git"
   },
   "bugs": {
-    "url": "https://github.com/Nanshan-Q/dsh-session-clean-delete/issues"
+    "url": "https://github.com/mingze26120/dsh-session-clean-delete/issues"
   },
-  "homepage": "https://github.com/Nanshan-Q/dsh-session-clean-delete#readme",
+  "homepage": "https://github.com/mingze26120/dsh-session-clean-delete#readme",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

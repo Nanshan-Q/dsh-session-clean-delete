@@ -33,13 +33,13 @@ dsh plugin --profile web add @mingze26120/dsh-session-clean-delete
 ### 方式二：通过 GitHub Releases 安装
 
 ```bash
-dsh plugin --profile desktop add https://github.com/Nanshan-Q/dsh-session-clean-delete/releases/latest/download/dsh-session-clean-delete.tgz
+dsh plugin --profile desktop add https://github.com/mingze26120/dsh-session-clean-delete/releases/latest/download/dsh-session-clean-delete.tgz
 ```
 
 ### 方式三：直接通过 GitHub 仓库安装
 
 ```bash
-dsh plugin --profile desktop add github:Nanshan-Q/dsh-session-clean-delete
+dsh plugin --profile desktop add github:mingze26120/dsh-session-clean-delete
 ```
 
 ### 方式四：本地源码链接安装（开发调试）
